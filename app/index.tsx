@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
+import { RecentList } from '../src/components/RecentList';
 import { useTheme } from '../src/theme';
 
 export default function SearchScreen() {
@@ -138,6 +139,10 @@ export default function SearchScreen() {
             </Text>
           </Pressable>
         </View>
+
+        <RecentList
+          onSelect={(name) => router.push(`/weather/${encodeURIComponent(name)}`)}
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );
