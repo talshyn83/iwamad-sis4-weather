@@ -17,7 +17,8 @@ export function useCityWeather(name: string) {
       return { city, weather };
     },
     enabled: normalizedName.length > 0,
-    staleTime: 5 * 60 * 1000, // 5 минут кэширования
+    staleTime: 5 * 60 * 1000,
+    networkMode: 'always',
     retry: (count, error) => error.message !== 'City not found' && count < 2,
   });
 }
