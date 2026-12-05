@@ -1,5 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { addRecent, removeRecent } from './recentSearches';
+import { describeWeather } from './describeWeather';
+
+describe('describeWeather', () => {
+  it('maps known Open-Meteo weather codes to descriptions', () => {
+    expect(describeWeather(0)).toBe('Clear');
+    expect(describeWeather(2)).toBe('Partly cloudy');
+    expect(describeWeather(3)).toBe('Cloudy');
+    expect(describeWeather(45)).toBe('Fog');
+    expect(describeWeather(53)).toBe('Drizzle');
+    expect(describeWeather(61)).toBe('Rain');
+    expect(describeWeather(71)).toBe('Snow');
+    expect(describeWeather(95)).toBe('Thunderstorm');
+  });
+
+  it('returns Unknown for unrecognized codes', () => {
+    expect(describeWeather(999)).toBe('Unknown');
+  });
+});
 
 describe('addRecent', () => {
   it('puts the newest city first', () => {
